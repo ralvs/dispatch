@@ -22,7 +22,7 @@
 	"dependencies": {
 		"@ai-sdk/gateway": "^4.0.150",
 		"@ai-sdk/react": "^4.0.181",
-		"@hookform/resolvers": "^7.0.7",
+		"@hookform/resolvers": "^7.0.9",
 		"@internationalized/date": "^3.12.4",
 		"@modelcontextprotocol/server": "^2.4.0",
 		"@supabase/auth-js": "2.119.2",
