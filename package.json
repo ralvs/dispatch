@@ -20,8 +20,8 @@
 		"check": "biome check . && tsc --noEmit && vitest run --project unit --project component"
 	},
 	"dependencies": {
-		"@ai-sdk/gateway": "^4.0.150",
-		"@ai-sdk/react": "^4.0.181",
+		"@ai-sdk/gateway": "^4.0.156",
+		"@ai-sdk/react": "^4.0.188",
 		"@hookform/resolvers": "^7.0.7",
 		"@internationalized/date": "^3.12.4",
 		"@modelcontextprotocol/server": "^2.4.0",
@@ -39,7 +39,7 @@
 		"@tiptap/react": "^3.35.0",
 		"@tiptap/starter-kit": "^3.35.0",
 		"@tiptap/suggestion": "^3.35.0",
-		"ai": "^7.0.177",
+		"ai": "^7.0.183",
 		"aws4fetch": "^1.0.20",
 		"ical.js": "^2.2.1",
 		"lucide-react": "^1.77.0",
