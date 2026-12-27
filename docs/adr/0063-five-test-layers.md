@@ -130,3 +130,22 @@ A hit loads the tarball and start finds the tags locally. A miss sets
 that run, and one that needs no new secret — then saves the tarball.
 `gen types` always names that same registry, so a hit does not pull
 `postgres-meta` from `public.ecr.aws`. `supabase start` retries once.
+
+## Amendment 2026-12-27 — no caches, one job per layer
+
+Measured over the 68 successful runs among the last 90 of the `E2E` job (21
+failed, 1 cancelled). This reverses the cache decision of 2026-11-01 and keeps
+its registry decision.
+
+- Restoring and loading the image tarball, then starting: median 111 s (42
+  runs). Pulling and starting with no tarball: about 88 s (26 runs). The
+  cache was added for the `public.ecr.aws` rate limit, but what avoids that
+  limit is pulling from GHCR, which every run now does.
+- The Bun package cache cost a median 14 s to restore and save. The `Check`
+  job installs the same lockfile without it in under 3 s.
+- Chromium installs while the stack starts, so its cache saves nothing.
+
+The two layers are now two jobs, `Integration` and `E2E`, each with its own
+stack from `.github/actions/test-stack`. Run in one job, they waited for each
+other. If GHCR starts to refuse shared runners, bring an image cache back:
+its worth is then reliability, not speed.
