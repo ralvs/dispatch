@@ -26,8 +26,11 @@ updates:
           - ai
           - "@ai-sdk/*"
 
+  # "/" covers .github/workflows only; the composite actions need their own path.
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
     commit-message:
