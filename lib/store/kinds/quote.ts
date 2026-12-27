@@ -2,15 +2,8 @@
 // No `updated_at`: an edit is a desired-state patch (./record.ts).
 
 import type { QuoteRow } from "@/lib/schemas/quote";
-import {
-	newestFirst,
-	type RecordIntent,
-	recordKind,
-	recordListView,
-} from "@/lib/store/kinds/record";
+import { newestFirst, recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type QuoteIntent = RecordIntent<QuoteRow>;
 
 export const quoteKind: KindAdapter<"quote"> = recordKind<QuoteRow>();
 

@@ -3,10 +3,8 @@
 // project's tasks are task rows (kinds/task.ts), not part of this row.
 
 import type { ProjectRow } from "@/lib/schemas/project";
-import { type RecordIntent, recordKind, recordListView } from "@/lib/store/kinds/record";
+import { recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type ProjectIntent = RecordIntent<ProjectRow>;
 
 /** A view of one project — its page's header — admits no other. */
 export type ProjectScope = { id: string };

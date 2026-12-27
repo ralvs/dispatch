@@ -92,21 +92,6 @@ export async function archiveRoutine(
 
 // ─── Routine completions ────────────────────────────────────────────────
 
-export async function listCompletions(
-	sb: SupabaseClient,
-	routineId: string,
-	sinceIso?: string,
-): Promise<CompletionRow[]> {
-	let q = sb
-		.from("routine_completions")
-		.select(COMPLETION_SELECT)
-		.eq("routine_id", routineId)
-		.order("completed_date", { ascending: true });
-	if (sinceIso) q = q.gte("completed_date", sinceIso);
-	const data = unwrap(await q);
-	return data ?? [];
-}
-
 /**
  * Completions for a batch of routines since a calendar date, grouped by
  * routine id. One query instead of one-per-routine (the routines page used

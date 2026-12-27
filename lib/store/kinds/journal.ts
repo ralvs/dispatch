@@ -3,15 +3,8 @@
 // desired-state patch (./record.ts).
 
 import type { JournalEntryRow } from "@/lib/schemas/journal";
-import {
-	newestFirst,
-	type RecordIntent,
-	recordKind,
-	recordListView,
-} from "@/lib/store/kinds/record";
+import { newestFirst, recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type JournalIntent = RecordIntent<JournalEntryRow>;
 
 const byDay = newestFirst<JournalEntryRow>((e) => e.entry_date);
 const byCreated = newestFirst<JournalEntryRow>((e) => e.created_at);

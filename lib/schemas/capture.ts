@@ -24,7 +24,6 @@ import { WallClockTimeSchema } from "@/lib/schemas/time";
 // (share sheet, watch, etc.) — Dispatch does not transcribe audio itself
 // (docs/adr/0017).
 export const CaptureTranscriptSourceSchema = z.enum(["voice", "text"]);
-export type CaptureTranscriptSource = z.infer<typeof CaptureTranscriptSourceSchema>;
 
 /**
  * A free-text field the model may fill with nothing useful. Measured against
@@ -137,4 +136,3 @@ export const CaptureRequestSchema = z.object({
 	// to its own clock if absent.
 	client_time: z.string().datetime({ offset: true }).optional(),
 });
-export type CaptureRequest = z.infer<typeof CaptureRequestSchema>;
