@@ -133,8 +133,9 @@ that run, and one that needs no new secret — then saves the tarball.
 
 ## Amendment 2026-12-27 — no caches, one job per layer
 
-Measured over the last 90 runs of the `E2E` job. This reverses the cache
-decision of 2026-11-01 and keeps its registry decision.
+Measured over the 68 successful runs among the last 90 of the `E2E` job (21
+failed, 1 cancelled). This reverses the cache decision of 2026-11-01 and keeps
+its registry decision.
 
 - Restoring and loading the image tarball, then starting: median 111 s (42
   runs). Pulling and starting with no tarball: about 88 s (26 runs). The
