@@ -101,14 +101,6 @@ export async function createFact(
 	return data;
 }
 
-export async function updateFact(
-	sb: SupabaseClient,
-	id: string,
-	patch: Partial<CreatePersonFactInput>,
-): Promise<void> {
-	unwrap(await sb.from("person_facts").update(patch).eq("id", id));
-}
-
 export async function deleteFact(sb: SupabaseClient, id: string): Promise<void> {
 	unwrap(await sb.from("person_facts").delete().eq("id", id));
 }

@@ -56,14 +56,6 @@ export async function createEntry(
 	return data;
 }
 
-export async function updateEntry(
-	sb: SupabaseClient,
-	id: string,
-	patch: Partial<CreateJournalEntryInput>,
-): Promise<void> {
-	unwrap(await sb.from("journal_entries").update(patch).eq("id", id));
-}
-
 export async function deleteEntry(sb: SupabaseClient, id: string): Promise<void> {
 	unwrap(await sb.from("journal_entries").delete().eq("id", id));
 }

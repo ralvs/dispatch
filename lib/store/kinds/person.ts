@@ -5,17 +5,8 @@
 // ever inserted or deleted (lib/store/types.ts).
 
 import type { PersonFactRow, PersonInteractionRow, PersonRow } from "@/lib/schemas/person";
-import {
-	newestFirst,
-	type RecordIntent,
-	recordKind,
-	recordListView,
-} from "@/lib/store/kinds/record";
+import { newestFirst, recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type PersonIntent = RecordIntent<PersonRow>;
-export type PersonFactIntent = RecordIntent<PersonFactRow>;
-export type PersonInteractionIntent = RecordIntent<PersonInteractionRow>;
 
 /** A view of one person — the detail page's header — admits no other. */
 export type PersonScope = { id: string };

@@ -14,9 +14,7 @@ import type { SupabaseClient } from "@/lib/supabase/types";
 
 export type { QuoteAnnotationRow, QuoteRow };
 
-// added_via is the CHECK constraint's value set (DbAddedVia), not the wider
-// QuoteAddedViaSchema: kindle_import is reserved for a future import job and
-// the database refuses it today.
+// added_via is the CHECK constraint's value set (DbAddedVia).
 export type CreateQuoteInput = {
 	text: string;
 	page_number?: number | null;
@@ -59,14 +57,6 @@ export async function createQuote(sb: SupabaseClient, input: CreateQuoteInput): 
 	return data;
 }
 
-export async function updateQuote(
-	sb: SupabaseClient,
-	id: string,
-	patch: Partial<CreateQuoteInput>,
-): Promise<void> {
-	unwrap(await sb.from("quotes").update(patch).eq("id", id));
-}
-
 export async function deleteQuote(sb: SupabaseClient, id: string): Promise<void> {
 	unwrap(await sb.from("quotes").delete().eq("id", id));
 }
@@ -100,20 +90,4 @@ export async function createAnnotation(
 		await sb.from("quote_annotations").insert(input).select(QUOTE_ANNOTATION_SELECT).single(),
 	);
 	return data;
-}
-
-export async function updateAnnotation(
-	sb: SupabaseClient,
-	id: string,
-	patch: Partial<{
-		body: string;
-		context: z.infer<typeof AnnotationContextSchema>;
-		tags: string[];
-	}>,
-): Promise<void> {
-	unwrap(await sb.from("quote_annotations").update(patch).eq("id", id));
-}
-
-export async function deleteAnnotation(sb: SupabaseClient, id: string): Promise<void> {
-	unwrap(await sb.from("quote_annotations").delete().eq("id", id));
 }

@@ -4,15 +4,8 @@
 // dismissed link leaves the reading list for good.
 
 import type { LinkRow } from "@/lib/schemas/link";
-import {
-	newestFirst,
-	type RecordIntent,
-	recordKind,
-	recordListView,
-} from "@/lib/store/kinds/record";
+import { newestFirst, recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type LinkIntent = RecordIntent<LinkRow>;
 
 export const linkKind: KindAdapter<"link"> = recordKind<LinkRow>();
 

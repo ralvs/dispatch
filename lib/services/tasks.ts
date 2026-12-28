@@ -111,31 +111,6 @@ export async function listRecentDone(sb: SupabaseClient, sinceUtc: string): Prom
 	return data ?? [];
 }
 
-/**
- * Most recent completion instant per domain, from the latest done tasks.
- * One bounded query, reduced in JS — 500 rows comfortably covers every
- * domain's recent activity for cadence math.
- */
-export async function lastCompletedByDomain(sb: SupabaseClient): Promise<Record<string, string>> {
-	const data = unwrap(
-		await sb
-			.from("tasks")
-			.select("domain_id, completed_at")
-			.eq("status", "done")
-			.not("completed_at", "is", null)
-			// Unfiled tasks have no domain to attribute the completion to; letting
-			// them through would key the cadence map on null.
-			.not("domain_id", "is", null)
-			.order("completed_at", { ascending: false })
-			.limit(500),
-	);
-	const latest: Record<string, string> = {};
-	for (const row of (data ?? []) as Array<{ domain_id: string; completed_at: string }>) {
-		if (!(row.domain_id in latest)) latest[row.domain_id] = row.completed_at;
-	}
-	return latest;
-}
-
 export async function getTask(sb: SupabaseClient, id: string): Promise<TaskRow | null> {
 	const data = unwrap(await sb.from("tasks").select(TASK_SELECT).eq("id", id).maybeSingle());
 	return data ?? null;

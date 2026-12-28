@@ -4,10 +4,8 @@
 // /domains lists active domains first, then by name (listDomains).
 
 import type { DomainItem } from "@/lib/schemas/domain";
-import { type RecordIntent, recordKind, recordListView } from "@/lib/store/kinds/record";
+import { recordKind, recordListView } from "@/lib/store/kinds/record";
 import type { KindAdapter, ViewAdapter } from "@/lib/store/types";
-
-export type DomainIntent = RecordIntent<DomainItem>;
 
 export const domainKind: KindAdapter<"domain"> = recordKind<DomainItem>();
 

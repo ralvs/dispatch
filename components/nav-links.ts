@@ -79,9 +79,3 @@ export function isActive(item: NavItem, pathname: string | null): boolean {
 	if (pathname === item.href || pathname.startsWith(`${item.href}/`)) return true;
 	return (item.aliases ?? []).some((a) => pathname === a || pathname.startsWith(`${a}/`));
 }
-
-/** True when any item in the group owns the current path — used to keep the
- * rail's Library disclosure open on the page you are standing in. */
-export function isGroupActive(items: NavItem[], pathname: string): boolean {
-	return items.some((i) => isActive(i, pathname));
-}

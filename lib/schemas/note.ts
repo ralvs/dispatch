@@ -12,7 +12,6 @@ export const NoteSourceTypeSchema = z.enum([
 	"observation",
 	"other",
 ]);
-export type NoteSourceType = z.infer<typeof NoteSourceTypeSchema>;
 
 // File attachments — images, PDFs, and text files (docs/adr/0052). Same shape
 // is available on journal_entries, which is not wired up yet. The schema is

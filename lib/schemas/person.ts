@@ -20,7 +20,6 @@ export const RelationshipTypeSchema = z.enum([
 	"vendor",
 	"other",
 ]);
-export type RelationshipType = z.infer<typeof RelationshipTypeSchema>;
 
 // All optional fields .nullable() so callers can clear them via PATCH
 // without branching per-field. Mirrors the project/note pattern.
@@ -39,7 +38,6 @@ export const UpdatePersonSchema = CreatePersonSchema.partial();
 export const createPersonForm = formDecoder(CreatePersonSchema);
 export type CreatePersonFormInput = z.output<typeof CreatePersonSchema>;
 export const updatePersonForm = formDecoder(UpdatePersonSchema);
-export type UpdatePersonFormInput = z.output<typeof UpdatePersonSchema>;
 
 // ─── Person facts ─────────────────────────────────────────────────────
 
@@ -51,7 +49,6 @@ export const PersonFactTypeSchema = z.enum([
 	"follow_up",
 	"other",
 ]);
-export type PersonFactType = z.infer<typeof PersonFactTypeSchema>;
 
 // person_id comes from URL path; body is just the editable fields.
 export const CreatePersonFactSchema = z.object({
@@ -76,7 +73,6 @@ export const PersonInteractionTypeSchema = z.enum([
 	"meeting",
 	"other",
 ]);
-export type PersonInteractionType = z.infer<typeof PersonInteractionTypeSchema>;
 
 export const CreatePersonInteractionSchema = z.object({
 	interaction_type: PersonInteractionTypeSchema,

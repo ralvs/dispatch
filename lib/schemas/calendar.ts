@@ -35,7 +35,6 @@ export const BridgeSyncBodySchema = z.object({
 	window_start: IsoInstantSchema,
 	window_end: IsoInstantSchema,
 });
-export type BridgeSyncBody = z.infer<typeof BridgeSyncBodySchema>;
 
 // ─── Row shape actually returned by the calendar service ────────────────
 //

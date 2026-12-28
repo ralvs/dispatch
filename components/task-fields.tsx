@@ -104,12 +104,6 @@ const DUE_GRID = "grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 sm:gap-x-12 sm
 const META_TRIO = "grid grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-3 sm:gap-x-12";
 
 /**
- * Shared field shell for non-primitive surfaces in this directory (mention
- * controls). Prefer Input/Select from `@/components/ui` for native fields.
- */
-export const CONTROL = fieldControl({ size: "md" });
-
-/**
  * Notes is a real `<textarea>`. iOS Safari zooms the page when a focused
  * control is under 16px — `text-sm` (14) trips it; `text-base` (16) does not.
  */
